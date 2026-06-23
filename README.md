@@ -16,6 +16,7 @@ It combines a Python Flask backend, SQLite logging, serial sensor input, and a F
 
 - `app.py` - Flask app with endpoints for updating and reading flood data
 - `database.py` - Creates the SQLite database and `flood_logs` table
+- `arduino/` - Arduino sketch for ESP32 sensor reading and Firebase upload
 - `serial_reader.py` - Reads water level from a serial sensor and sends data to the Flask backend
 - `public/` - Static Firebase-hosted dashboard
 - `static/` - Local frontend files
@@ -78,6 +79,35 @@ python serial_reader.py
 
 - For local Flask rendering, visit: `http://127.0.0.1:5000/`
 - For Firebase Hosting, deploy the `public/` folder using Firebase CLI
+
+## Arduino Sketch
+
+The Arduino sketch is stored in `arduino/SmartFloodMonitoring.ino`.
+It is designed for an ESP32 device and does the following:
+
+- Reads analog water level from `SENSOR_PIN` (GPIO34)
+- Sets LED and buzzer output for SAFE/WARNING/DANGER
+- Connects to Wi-Fi using `WiFiManager`
+- Sends JSON to Firebase Realtime Database via HTTP PUT
+
+### Arduino Requirements
+
+- ESP32 board
+- `WiFi.h`
+- `HTTPClient.h`
+- `WiFiManager.h`
+
+### Upload and run
+
+1. Open `arduino/SmartFloodMonitoring.ino` in Arduino IDE.
+2. Install the required ESP32 board support and libraries.
+3. Configure your hardware pins and sensor wiring if needed.
+4. Upload to the ESP32.
+
+### Notes
+
+- The sketch writes to the Firebase URL configured in the source file.
+- Update the URL if you use a different Firebase project.
 
 ## Notes
 
