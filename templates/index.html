@@ -1,0 +1,184 @@
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+    getDatabase,
+    ref,
+    onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBIOwj-7AsborbFJy62Qf7QBQfkrxtzjfI",
+    authDomain: "smart-flood-monitoring-s-20776.firebaseapp.com",
+    databaseURL: "https://smart-flood-monitoring-s-20776-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "smart-flood-monitoring-s-20776",
+    storageBucket: "smart-flood-monitoring-s-20776.firebasestorage.app",
+    messagingSenderId: "632868537037",
+    appId: "1:632868537037:web:c8682b2750e846ca8ddf84"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+let chart;
+
+const waterHistory = [];
+const timeHistory = [];
+
+const sensorRef = ref(db, "sensor");
+
+onValue(sensorRef, (snapshot) => {
+
+    const data = snapshot.val();
+
+    if (!data) return;
+
+    updateDashboard(data);
+
+});
+
+function updateDashboard(data) {
+
+    document.getElementById("water-level").innerText =
+        data.water_level;
+
+    const percent =
+        Math.round((data.water_level / 4095) * 100);
+
+    document.getElementById("water-percent").innerText =
+        percent + "%";
+
+    const now =
+        new Date().toLocaleTimeString();
+
+    document.getElementById("last-update").innerText =
+        now;
+
+    const badge =
+        document.getElementById("status-badge");
+
+    badge.innerText =
+        data.status;
+
+    if (data.status === "SAFE") {
+
+        badge.className =
+            "badge safe";
+
+    } else if (data.status === "WARNING") {
+
+        badge.className =
+            "badge warning";
+
+    } else {
+
+        badge.className =
+            "badge danger";
+    }
+
+    updateHistory(
+        data.water_level,
+        data.status,
+        now
+    );
+
+    updateChart(
+        data.water_level,
+        now
+    );
+}
+
+function updateHistory(level, status, time) {
+
+    const tbody =
+        document.getElementById("history-body");
+
+    const row =
+        document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${time}</td>
+        <td>${level}</td>
+        <td>${status}</td>
+    `;
+
+    tbody.insertBefore(
+        row,
+        tbody.firstChild
+    );
+
+    while (
+        tbody.rows.length > 20
+    ) {
+        tbody.deleteRow(
+            tbody.rows.length - 1
+        );
+    }
+}
+
+function updateChart(level, time) {
+
+    waterHistory.push(level);
+    timeHistory.push(time);
+
+    if (
+        waterHistory.length > 20
+    ) {
+
+        waterHistory.shift();
+        timeHistory.shift();
+    }
+
+    if (!chart) {
+
+        chart = new Chart(
+            document.getElementById(
+                "waterChart"
+            ),
+            {
+                type: "line",
+
+                data: {
+                    labels: timeHistory,
+
+                    datasets: [{
+                        label:
+                            "Water Level",
+
+                        data:
+                            waterHistory,
+
+                        borderColor:
+                            "#2563eb",
+
+                        backgroundColor:
+                            "rgba(37,99,235,0.1)",
+
+                        fill: true,
+
+                        tension: 0.4
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+
+                    maintainAspectRatio:
+                        false
+                }
+            }
+        );
+
+    } else {
+
+        chart.data.labels =
+            timeHistory;
+
+        chart.data.datasets[0].data =
+            waterHistory;
+
+        chart.update();
+    }
+}
+
+</script>

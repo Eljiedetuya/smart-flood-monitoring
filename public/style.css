@@ -1,0 +1,123 @@
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#f1f5f9;
+}
+
+.header{
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.header h1{
+margin:0;
+font-size:36px;
+}
+
+.header p{
+margin-top:10px;
+opacity:.9;
+}
+
+.stats-grid{
+width:90%;
+margin:30px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.stat-card{
+background:white;
+padding:25px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.stat-card:hover{
+transform:translateY(-3px);
+}
+
+.stat-value{
+font-size:42px;
+font-weight:bold;
+color:#1e3a8a;
+}
+
+.small-text{
+font-size:18px;
+color:#555;
+}
+
+.badge{
+padding:15px;
+border-radius:12px;
+color:white;
+font-weight:bold;
+font-size:20px;
+}
+
+.safe{
+background:#16a34a;
+}
+
+.warning{
+background:#f59e0b;
+}
+
+.danger{
+background:#dc2626;
+}
+
+.chart-container{
+width:90%;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+height:500px;
+}
+
+.chart-container h2{
+margin-top:0;
+}
+
+#waterChart{
+width:100% !important;
+height:400px !important;
+}
+
+.table-container{
+width:90%;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#2563eb;
+color:white;
+}
+
+th,
+td{
+padding:14px;
+text-align:center;
+border-bottom:1px solid #e5e7eb;
+}
+
+tr:hover{
+    background:#f8fafc;
+}
